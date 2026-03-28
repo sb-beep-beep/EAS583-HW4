@@ -75,8 +75,8 @@ def convert_leaves(primes_list):
     # TODO YOUR CODE HERE
     leaves = []
     for p in primes_list:
-        # uint256 / bytes32 style encoding (32 bytes big-endian)
-        leaves.append(p.to_bytes(32, 'big'))
+        # hash each prime the same way solidity / OZ-style merkle leaves are commonly built
+        leaves.append(Web3.solidity_keccak(['uint256'], [p]))
 
     return leaves
 
